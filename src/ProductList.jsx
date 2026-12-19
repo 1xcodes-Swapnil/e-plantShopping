@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 import './ProductList.css';
 import CartItem from './CartItem';
@@ -14,6 +14,15 @@ function ProductList({ onHomeClick }) {
           : 0;
       };
     const [addedToCart, setAddedToCart] = useState({});
+    useEffect(() => {
+        const itemsInCart = {};
+    
+        CartItems.forEach(item => {
+            itemsInCart[item.name] = true;
+        });
+    
+        setAddedToCart(itemsInCart);
+    }, [CartItems]);
     const plantsArray = [
         {
             category: "Air Purifying Plants",
@@ -223,12 +232,7 @@ function ProductList({ onHomeClick }) {
     ];
     const handleAddToCart = (product) => {
         dispatch(addItem(product));
-    
-        setAddedToCart((prevState) => ({
-            ...prevState,
-            [product.name]: true,
-        }));
-    };
+    }
     const styleObj = {
         backgroundColor: '#4CAF50',
         color: '#fff!important',
