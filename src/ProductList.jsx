@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { useDispatch } from 'react-redux';
+import { useDispatch, useSelector } from 'react-redux';
 import './ProductList.css';
 import CartItem from './CartItem';
 import { addItem } from './CartSlice';
@@ -7,7 +7,12 @@ function ProductList({ onHomeClick }) {
     const [showCart, setShowCart] = useState(false);
     const [showPlants, setShowPlants] = useState(false); // State to control the visibility of the About Us page
     const dispatch = useDispatch();
-
+    const CartItems = useSelector(state => state.cart.items);
+    const calculateTotalQuantity = () => {
+        return CartItems
+          ? CartItems.reduce((total, item) => total + item.quantity, 0)
+          : 0;
+      };
     const [addedToCart, setAddedToCart] = useState({});
     const plantsArray = [
         {
@@ -230,7 +235,7 @@ function ProductList({ onHomeClick }) {
         padding: '15px',
         display: 'flex',
         justifyContent: 'space-between',
-        alignIems: 'center',
+        alignItems: 'center',
         fontSize: '20px',
     }
     const styleObjUl = {
@@ -312,11 +317,7 @@ return (
                                 height="68"
                                 width="68"
                             >
-                                <rect
-                                    width="156"
-                                    height="156"
-                                    fill="none"
-                                />
+                                <rect width="156" height="156" fill="none" />
                                 <circle cx="80" cy="216" r="12" />
                                 <circle cx="184" cy="216" r="12" />
                                 <path
@@ -328,6 +329,9 @@ return (
                                     strokeWidth="2"
                                 />
                             </svg>
+                            <span className="cart-count">
+                                {calculateTotalQuantity()}
+                            </span>
                         </h1>
                     </a>
                 </div>
